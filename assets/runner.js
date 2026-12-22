@@ -239,14 +239,15 @@
     g.fillStyle = '#12141f'; g.fillRect(0, 0, W, GROUND);
     stars.forEach(function (s) { g.fillStyle = s.p; g.fillRect(s.x | 0, s.y | 0, s.s, s.s); });
 
-    // 月亮（像素弯月）
-    g.fillStyle = '#262b44'; g.fillRect(252, 12, 20, 20);
-    g.fillStyle = '#f4f4f4';
-    g.fillRect(256, 15, 12, 14);
-    g.fillRect(254, 18, 2, 8);
-    g.fillRect(268, 18, 1, 8);
-    g.fillStyle = '#0d0f18'; g.fillRect(263, 15, 5, 14);
-    g.fillStyle = '#d9dce8'; g.fillRect(257, 19, 3, 2);
+    // 月亮（像素弯月：整圆挖圆）
+    (function () {
+      var cx = 262, cy = 22, r = 9, x, y, half;
+      g.fillStyle = '#f4f4f4';
+      for (y = -r; y <= r; y++) { half = Math.round(Math.sqrt(r * r - y * y)); g.fillRect(cx - half, cy + y, half * 2, 1); }
+      g.fillStyle = '#12141f';
+      for (y = -r; y <= r; y++) { half = Math.round(Math.sqrt(r * r - y * y)); g.fillRect(cx - half + 5, cy + y - 2, half * 2, 1); }
+      g.fillStyle = '#d9dce8'; g.fillRect(cx - 5, cy - 3, 3, 2); g.fillRect(cx - 7, cy + 3, 2, 2);
+    })();
 
     // 远山
     hills.forEach(function (h) {
