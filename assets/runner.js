@@ -12,33 +12,21 @@
 
   var W = canvas.width, H = canvas.height;      // 320 x 120
   var GROUND = 96;                               // 地面线
-  var PX = { k: '#241a12', o: '#e8933f', O: '#f7bd6b', c: '#f7e7c6', h: '#2b3a55', e: '#ffffff', t: '#4a7c74', T: '#6ba096' };
+  var PX = { k: '#241a12', o: '#e8933f', O: '#f7bd6b', c: '#f7e7c6', h: '#2b3a55', H: '#4a6488', g: '#c8ccdb', E: '#ffffff', t: '#4a7c74', T: '#6ba096' };
   var GOLD = '#ffcd75', GREEN = '#38b764', BLUE = '#41a6f6', RED = '#b13e53', INK = '#1a1c2c', DIM = '#262b44';
 
-  /* ---------- 龙：20x18 像素，行数据用「连续段」定义避免数错列 ---------- */
-  var ROWS = {
-    0:  [[11, 12, 'h'], [15, 16, 'h']],
-    1:  [[11, 12, 'h'], [15, 16, 'h']],
-    2:  [[10, 13, 'h'], [14, 17, 'h']],
-    3:  [[9, 17, 'k']],
-    4:  [[9, 9, 'k'], [10, 16, 'o'], [17, 17, 'k']],
-    5:  [[9, 9, 'k'], [10, 16, 'o'], [17, 17, 'k']],
-    6:  [[9, 9, 'k'], [10, 13, 'o'], [14, 14, 'e'], [15, 16, 'o'], [17, 17, 'k']],
-    7:  [[9, 9, 'k'], [10, 16, 'O'], [17, 17, 'k']],
-    8:  [[8, 9, 'k'], [10, 14, 'o'], [15, 17, 'c']],
-    9:  [[7, 9, 'k'], [10, 14, 'o'], [15, 17, 'c']],
-    10: [[5, 14, 'o'], [15, 16, 'k']],
-    11: [[3, 9, 'o'], [10, 13, 't'], [14, 14, 'o']],
-    12: [[1, 9, 'o'], [10, 13, 'T'], [14, 14, 'o']],
-    13: [[0, 9, 'c'], [10, 10, 'k']]
-  };
-  var SW = 20, SH = 18;
+  /* ---------- 龙：32x24 像素（由几何图元生成，含描边） ---------- */
+  var ROWS = {"0":[[14,14,"K"],[15,16,"h"],[17,18,"K"],[25,25,"K"],[26,26,"h"],[27,27,"K"]],"1":[[14,14,"K"],[15,15,"h"],[16,18,"H"],[19,19,"K"],[23,24,"K"],[25,26,"h"],[27,27,"K"]],"2":[[15,16,"K"],[17,19,"H"],[20,22,"K"],[23,25,"h"],[26,26,"K"]],"3":[[17,17,"K"],[18,18,"h"],[19,20,"H"],[21,22,"o"],[23,24,"h"],[25,25,"o"],[26,26,"K"]],"4":[[17,17,"K"],[18,20,"h"],[21,22,"o"],[23,24,"h"],[25,26,"o"],[27,27,"K"]],"5":[[16,16,"K"],[17,19,"o"],[20,20,"h"],[21,22,"o"],[23,23,"h"],[24,27,"o"],[28,28,"K"]],"6":[[16,16,"K"],[17,19,"g"],[20,20,"o"],[21,22,"g"],[23,27,"o"],[28,28,"K"]],"7":[[16,16,"K"],[17,19,"o"],[20,20,"g"],[21,22,"E"],[23,23,"g"],[24,27,"o"],[28,28,"K"]],"8":[[16,16,"K"],[17,19,"o"],[20,20,"g"],[21,21,"E"],[22,22,"K"],[23,23,"E"],[24,27,"o"],[28,28,"c"],[29,29,"K"]],"9":[[17,17,"K"],[18,19,"o"],[20,20,"g"],[21,21,"E"],[22,22,"K"],[23,23,"g"],[24,26,"o"],[27,28,"c"],[29,29,"K"]],"10":[[10,14,"K"],[17,17,"K"],[18,20,"o"],[21,22,"g"],[23,25,"c"],[26,28,"K"]],"11":[[0,0,"K"],[8,9,"K"],[10,14,"o"],[15,18,"K"],[19,21,"o"],[22,25,"c"],[26,27,"K"]],"12":[[0,0,"c"],[1,3,"K"],[6,7,"K"],[8,21,"o"],[22,25,"K"]],"13":[[0,0,"K"],[1,1,"c"],[2,3,"O"],[4,5,"K"],[6,21,"o"],[22,22,"K"]],"14":[[0,0,"K"],[1,1,"o"],[2,5,"O"],[6,20,"o"],[21,21,"K"]],"15":[[1,1,"K"],[2,3,"o"],[4,5,"O"],[6,19,"o"],[20,20,"K"]],"16":[[1,1,"K"],[2,18,"o"],[19,19,"K"]],"17":[[2,3,"K"],[4,17,"o"],[18,18,"c"],[19,19,"K"]],"18":[[4,5,"K"],[6,6,"o"],[7,7,"O"],[8,15,"o"],[16,17,"c"],[18,18,"K"]],"19":[[5,5,"K"],[6,8,"o"],[9,14,"K"],[15,16,"o"],[17,17,"K"]],"20":[[6,6,"K"],[7,8,"o"],[9,9,"K"],[14,14,"K"],[15,16,"o"],[17,17,"K"]],"21":[[6,6,"K"],[7,8,"o"],[9,9,"K"],[14,14,"K"],[15,16,"o"],[17,17,"K"]],"22":[[6,6,"K"],[7,7,"o"],[8,8,"K"],[15,15,"K"],[16,16,"o"],[17,17,"K"]],"23":[[6,6,"K"],[7,7,"o"],[8,8,"K"],[15,15,"K"],[16,16,"o"],[17,17,"K"]]};
+  var SW = 32, SH = 24;
+  var LEG_TOP = 19;
 
+  // 只把躯干烘成离屏画布，腿在每帧单独画，才能跑动/收腿
   var sprite = (function () {
     var c = document.createElement('canvas');
     c.width = SW; c.height = SH;
     var s = c.getContext('2d');
     Object.keys(ROWS).forEach(function (y) {
+      if (+y >= LEG_TOP) return;
       ROWS[y].forEach(function (run) {
         s.fillStyle = PX[run[2]];
         for (var x = run[0]; x <= run[1]; x++) s.fillRect(x, +y, 1, 1);
@@ -225,7 +213,7 @@
   }
 
   function hit(o, d) {
-    var dx = d.x + 4, dy = d.y + 3, dw = 13, dh = 13;
+    var dx = d.x + 5, dy = d.y + 4, dw = 21, dh = 19;
     return dx < o.x + o.w - 1 && dx + dw > o.x + 1 && dy < o.y + o.h - 1 && dy + dh > o.y + 1;
   }
 
@@ -251,10 +239,14 @@
     g.fillStyle = '#12141f'; g.fillRect(0, 0, W, GROUND);
     stars.forEach(function (s) { g.fillStyle = s.p; g.fillRect(s.x | 0, s.y | 0, s.s, s.s); });
 
-    // 月亮
-    g.fillStyle = '#1f2438'; g.fillRect(250, 14, 22, 22);
-    g.fillStyle = '#f4f4f4'; g.fillRect(253, 17, 16, 16);
-    g.fillStyle = '#d9dce8'; g.fillRect(256, 20, 4, 4); g.fillRect(262, 26, 3, 3);
+    // 月亮（像素弯月）
+    g.fillStyle = '#262b44'; g.fillRect(252, 12, 20, 20);
+    g.fillStyle = '#f4f4f4';
+    g.fillRect(256, 15, 12, 14);
+    g.fillRect(254, 18, 2, 8);
+    g.fillRect(268, 18, 1, 8);
+    g.fillStyle = '#0d0f18'; g.fillRect(263, 15, 5, 14);
+    g.fillStyle = '#d9dce8'; g.fillRect(257, 19, 3, 2);
 
     // 远山
     hills.forEach(function (h) {
@@ -268,9 +260,14 @@
     // 地面
     g.fillStyle = DIM; g.fillRect(0, GROUND, W, H - GROUND);
     g.fillStyle = GREEN; g.fillRect(0, GROUND, W, 2);
+    g.fillStyle = '#1f2438'; g.fillRect(0, GROUND + 2, W, H - GROUND - 2);
     g.fillStyle = INK;
     var off = (tick * (state === S.RUN ? speed : 0.9)) % 40;
-    for (var x = -40; x < W + 40; x += 40) g.fillRect(x - off, GROUND + 8, 22, 2);
+    for (var x = -40; x < W + 40; x += 40) {
+      g.fillRect(x - off, GROUND + 6, 22, 2);
+      g.fillRect(x - off + 8, GROUND + 12, 10, 1);
+    }
+    g.fillStyle = '#38b764'; g.fillRect(0, GROUND + 2, W, 1);
 
     // 金币
     coins.forEach(function (c) {
@@ -307,21 +304,29 @@
     if (!blink) {
       var dx = dino.x | 0, dy = dino.y | 0;
       g.drawImage(sprite, dx, dy);
-      // 腿：地面上交替，空中收起
-      g.fillStyle = PX.o;
+      // 腿：地面上交替，空中收起来
+      var bob = dino.onGround && state === S.RUN ? (Math.sin(dino.phase * 2) > 0 ? 0 : -0) : 0;
       var legA, legB;
       if (dino.onGround) {
         var ph = Math.sin(dino.phase);
         legA = ph > 0 ? 0 : -2;
         legB = ph > 0 ? -2 : 0;
-      } else { legA = -2; legB = -3; }
-      g.fillStyle = PX.o; g.fillRect(dx + 4, dy + 14 + legA, 2, 3);
-      g.fillStyle = PX.o; g.fillRect(dx + 8, dy + 14 + legB, 2, 3);
-      g.fillStyle = PX.k; g.fillRect(dx + 3, dy + 16 + legA, 3, 1); g.fillRect(dx + 7, dy + 16 + legB, 3, 1);
+      } else { legA = -3; legB = -4; }
+      // 后腿 / 前腿
+      g.fillStyle = PX.o;
+      g.fillRect(dx + 6, dy + 19 + legA, 3, 4);
+      g.fillRect(dx + 14, dy + 19 + legB, 3, 4);
+      g.fillStyle = PX.k;
+      g.fillRect(dx + 5, dy + 23 + legA, 5, 1);
+      g.fillRect(dx + 13, dy + 23 + legB, 5, 1);
+      g.fillStyle = PX.O;
+      g.fillRect(dx + 6, dy + 19 + legA, 1, 3);
+      g.fillRect(dx + 14, dy + 19 + legB, 1, 3);
+
       // 空中喷火小火花
       if (!dino.onGround && state === S.RUN) {
-        g.fillStyle = GOLD; g.fillRect(dx - 2, dy + 10, 2, 1);
-        g.fillStyle = RED; g.fillRect(dx - 4, dy + 11, 2, 1);
+        g.fillStyle = GOLD; g.fillRect(dx - 3, dy + 9, 3, 1);
+        g.fillStyle = RED; g.fillRect(dx - 6, dy + 10, 3, 1);
       }
     }
 
@@ -329,7 +334,11 @@
     parts.forEach(function (p) { g.fillStyle = p.c; g.fillRect(p.x | 0, p.y | 0, 1, 1); });
 
     // HUD
-    g.fillStyle = GOLD; g.fillRect(6, 6, 6, 6); g.fillStyle = '#fff3cf'; g.fillRect(7, 7, 1, 4);
+    // 金币图标（带内圈，读得出是硬币）
+    g.fillStyle = GOLD; g.fillRect(6, 6, 7, 7);
+    g.fillStyle = INK; g.fillRect(7, 7, 5, 5);
+    g.fillStyle = GOLD; g.fillRect(8, 8, 3, 3);
+    g.fillStyle = '#fff3cf'; g.fillRect(8, 8, 1, 3);
     drawNum(String(coinCount), 16, 7, GOLD);
     g.fillStyle = GOLD;
     var starPix = ['00100', '01110', '11111', '01110', '01010'];
@@ -346,11 +355,18 @@
     requestAnimationFrame(loop);
   }
 
-  // 首屏提示
-  showOverlay(
-    '<p class="game__title">PIXEL RUNNER</p>' +
-    '<p class="game__hint">SPACE / ↑ / 点击 = 跳跃（可二段跳）</p>' +
-    '<button class="nes-btn is-warning" id="startBtn">PRESS START</button>'
-  );
+  // 首屏提示（#play 直接开跑，供 README 横幅链接直达）
+  var auto = /play/.test(location.hash);
+  if (auto) {
+    state = S.RUN;
+    hideOverlay();
+    reset();
+  } else {
+    showOverlay(
+      '<p class="game__title">PIXEL RUNNER</p>' +
+      '<p class="game__hint">SPACE / ↑ / 点击 = 跳跃（可二段跳）</p>' +
+      '<button class="nes-btn is-warning" id="startBtn">PRESS START</button>'
+    );
+  }
   requestAnimationFrame(loop);
 })();
