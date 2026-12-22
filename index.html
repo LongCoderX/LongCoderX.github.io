@@ -32,6 +32,23 @@
 </header>
 
 <main>
+
+  <!-- PLAY: 2D 像素跑酷 -->
+  <section id="play" class="block block--first reveal">
+    <h2 class="block__title"><i class="pix" aria-hidden="true"></i> PLAY.NOW — PIXEL RUNNER</h2>
+    <div class="game nes-container is-dark is-rounded">
+      <div class="game__screen">
+        <canvas id="runner" width="320" height="120" role="img" aria-label="像素跑酷小游戏：控制橘龙跳跃，躲避障碍并收集金币"></canvas>
+        <div class="game__overlay" id="overlay"></div>
+        <div class="game__crt" aria-hidden="true"></div>
+      </div>
+      <div class="game__foot">
+        <span class="game__tip">收集金币 · 躲开障碍 · 3 颗心 · 可二段跳</span>
+        <span class="game__keys"><span class="key">SPACE</span> JUMP <span class="key">↑</span> JUMP <span class="key">TAP</span> JUMP</span>
+        <span class="game__tip">最佳分数存在本地</span>
+      </div>
+    </div>
+  </section>
   <!-- HERO -->
   <section class="hero reveal">
     <div class="hero__avatar">
@@ -79,7 +96,7 @@
 
   <!-- ABOUT -->
   <section id="about" class="block reveal">
-    <h2 class="block__title"><span class="pix">▚</span> ABOUT.EXE</h2>
+    <h2 class="block__title"><i class="pix" aria-hidden="true"></i> ABOUT.EXE</h2>
     <div class="terminal nes-container is-rounded">
       <div class="terminal__bar">
         <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
@@ -98,19 +115,20 @@
 
   <!-- SKILL -->
   <section id="skill" class="block reveal">
-    <h2 class="block__title"><span class="pix">▚</span> SKILL.TREE</h2>
+    <h2 class="block__title"><i class="pix" aria-hidden="true"></i> SKILL.TREE</h2>
     <div class="grid-2">
       <div class="nes-container is-dark with-title skill">
         <p class="title">LANGUAGES</p>
-        <div class="bar"><span>TypeScript</span><progress class="nes-progress is-success" value="88" max="100"></progress></div>
-        <div class="bar"><span>Prompt Eng.</span><progress class="nes-progress is-primary" value="85" max="100"></progress></div>
-        <div class="bar"><span>Bot / Bridge</span><progress class="nes-progress is-warning" value="78" max="100"></progress></div>
-        <div class="bar"><span>Node / CLI</span><progress class="nes-progress is-error" value="72" max="100"></progress></div>
+        <div class="bar"><span>Vibe Coding</span><progress class="nes-progress is-warning" value="100" max="100"></progress></div>
+        <div class="bar"><span>Prompt Craft</span><progress class="nes-progress is-success" value="96" max="100"></progress></div>
+        <div class="bar"><span>Agent Tooling</span><progress class="nes-progress is-primary" value="92" max="100"></progress></div>
+        <div class="bar"><span>TypeScript / Node</span><progress class="nes-progress is-error" value="88" max="100"></progress></div>
+        <div class="bar"><span>Ship It</span><progress class="nes-progress is-success" value="90" max="100"></progress></div>
       </div>
       <div class="nes-container is-dark with-title skill">
         <p class="title">FIELDS</p>
         <ul class="taglist">
-          <li>Agent Tooling</li><li>Prompt Overlay</li><li>Knowledge Graph</li>
+          <li>Vibe Coding</li><li>Prompt Overlay</li><li>Knowledge Graph</li>
           <li>Feishu Bot</li><li>WeChat Bridge</li><li>CLI</li>
           <li>Pi Extension</li><li>Skill Package</li>
         </ul>
@@ -120,18 +138,12 @@
 
   <!-- WORK -->
   <section id="work" class="block reveal">
-    <h2 class="block__title"><span class="pix">▚</span> SELECT YOUR QUEST</h2>
+    <h2 class="block__title"><i class="pix" aria-hidden="true"></i> SELECT YOUR QUEST</h2>
     <div class="cards">
       <a class="card nes-container is-dark" href="https://github.com/LongCoderX/pi-learn-trail" target="_blank" rel="noopener">
         <span class="card__tag">TypeScript</span>
         <h3>pi-learn-trail</h3>
         <p>按需抽取对话概念、主线支线网络图、跨项目知识合并。</p>
-        <span class="card__go">▶ OPEN</span>
-      </a>
-      <a class="card nes-container is-dark" href="https://github.com/LongCoderX/pi-prompt-overlay" target="_blank" rel="noopener">
-        <span class="card__tag">TypeScript</span>
-        <h3>pi-prompt-overlay</h3>
-        <p>给 pi 的可插拔 system prompt 覆层，三级作用域、按模型生效。</p>
         <span class="card__go">▶ OPEN</span>
       </a>
       <a class="card nes-container is-dark" href="https://github.com/LongCoderX/feishu-duplex-skill" target="_blank" rel="noopener">
@@ -151,7 +163,7 @@
 
   <!-- LINK -->
   <section id="link" class="block reveal">
-    <h2 class="block__title"><span class="pix">▚</span> CONTINUE?</h2>
+    <h2 class="block__title"><i class="pix" aria-hidden="true"></i> CONTINUE?</h2>
     <div class="linkbox nes-container is-dark is-rounded">
       <p class="linkbox__text">选择你的传送门 —— 更多作品都在 GitHub 上。</p>
       <div class="actions">
@@ -163,9 +175,10 @@
 </main>
 
 <footer class="foot">
-  <p><span class="pix">▚</span> © <span id="year">2026</span> LONGCODERX · BUILT WITH NES.CSS · PRESS <span class="key">START</span></p>
+  <p><i class="pix" aria-hidden="true"></i> © <span id="year">2026</span> LONGCODERX · BUILT WITH NES.CSS · PRESS <span class="key">START</span></p>
 </footer>
 
 <script src="assets/main.js"></script>
+<script src="assets/runner.js"></script>
 </body>
 </html>

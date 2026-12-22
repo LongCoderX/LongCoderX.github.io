@@ -165,7 +165,67 @@ main { position: relative; z-index: 1; padding: clamp(18px, 4vw, 48px); max-widt
   content: ""; flex: 1; height: var(--px); background: var(--purple);
   box-shadow: 0 4px 0 rgba(0,0,0,.6);
 }
-.pix { color: var(--gold); font-size: 1.3em; }
+/* 像素方块装饰（替代 ▚ 字符，避免字体缺字渲染成白块） */
+.pix {
+  display: inline-block; width: 12px; height: 12px;
+  background: var(--gold);
+  box-shadow: inset 0 0 0 3px var(--bg), 3px 3px 0 rgba(0,0,0,.6);
+  flex: 0 0 auto;
+}
+
+/* ---------- GAME ---------- */
+.block--first { margin-top: 4px; }
+.game { padding: 0 !important; overflow: hidden; }
+.game__screen {
+  position: relative;
+  background: #0d0f18;
+  border-bottom: var(--px) solid #000;
+  line-height: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.game__screen canvas {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 320 / 120;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.game__crt {
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom, rgba(0,0,0,.28) 0px, rgba(0,0,0,.28) 1px, transparent 1px, transparent 4px
+  );
+  mix-blend-mode: multiply;
+}
+.game__overlay {
+  position: absolute; inset: 0; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(13,15,24,.72);
+  text-align: center; padding: 10px;
+  line-height: 1.7;
+  transition: opacity .18s steps(3);
+}
+.game__overlay.is-hidden { opacity: 0; pointer-events: none; }
+.game__title {
+  font-family: "Press Start 2P", monospace; font-size: clamp(11px, 2.6vw, 19px);
+  color: var(--gold); margin: 0; letter-spacing: 1px;
+  text-shadow: 3px 3px 0 #000;
+}
+.game__title--over { color: var(--red); }
+.game__hint { font-size: 16px; color: var(--muted); margin: 0; }
+.game__overlay .nes-btn { font-size: 9px; }
+.game__foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 10px 14px; background: #1a1c2c;
+}
+.game__tip { font-size: 16px; color: var(--muted); }
+.game__keys { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
+.game__keys .key { color: var(--gold); border: 2px solid var(--gold); padding: 0 6px; }
+@media (max-width: 620px) {
+  .game__foot { justify-content: center; }
+  .game__keys { display: none; }
+}
+
 
 /* ---------- TERMINAL ---------- */
 .terminal { padding: 0 !important; background: #0d0f18 !important; overflow: hidden; }
