@@ -1,0 +1,241 @@
+:root {
+  --bg: #12141f;
+  --bg2: #1a1c2c;
+  --panel: #262b44;
+  --ink: #f4f4f4;
+  --muted: #8b93b0;
+  --gold: #ffcd75;
+  --green: #38b764;
+  --blue: #41a6f6;
+  --red: #b13e53;
+  --purple: #7b5ea7;
+  --px: 4px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% -20%, #24284a 0%, transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "VT323", "Press Start 2P", ui-monospace, "Cascadia Mono", monospace;
+  font-size: 19px;
+  line-height: 1.7;
+  letter-spacing: .3px;
+  overflow-x: hidden;
+  image-rendering: pixelated;
+}
+
+/* ---------- CRT / 星星背景 ---------- */
+.scanlines {
+  position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,.22) 0px,
+    rgba(0,0,0,.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+  opacity: .55;
+}
+.stars {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 12% 22%, rgba(255,205,117,.7), transparent 100%),
+    radial-gradient(2px 2px at 78% 14%, rgba(65,166,246,.6), transparent 100%),
+    radial-gradient(2px 2px at 33% 78%, rgba(56,183,100,.55), transparent 100%),
+    radial-gradient(2px 2px at 62% 62%, rgba(255,255,255,.5), transparent 100%),
+    radial-gradient(2px 2px at 88% 84%, rgba(255,205,117,.45), transparent 100%),
+    radial-gradient(2px 2px at 5% 62%, rgba(255,255,255,.35), transparent 100%);
+  animation: twinkle 4s steps(2) infinite alternate;
+}
+@keyframes twinkle { from { opacity: .35 } to { opacity: .9 } }
+
+/* ---------- HUD ---------- */
+.hud {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; gap: 16px; justify-content: space-between;
+  padding: 12px clamp(12px, 4vw, 42px);
+  background: rgba(18,20,31,.9);
+  border-bottom: var(--px) solid #000;
+  box-shadow: 0 var(--px) 0 var(--purple);
+  backdrop-filter: blur(4px);
+}
+.hud__brand {
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px; letter-spacing: 1px; color: var(--gold);
+}
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0 } }
+.hud__nav { display: flex; gap: clamp(8px, 2vw, 22px); }
+.hud__nav a {
+  font-size: 17px; color: var(--muted); text-decoration: none;
+  padding: 2px 4px; border-bottom: 2px solid transparent;
+  transition: color .12s steps(1), border-color .12s steps(1);
+}
+.hud__nav a:hover { color: var(--ink); border-color: var(--gold); }
+.hearts .nes-icon.is-small { margin-left: 4px; }
+@media (max-width: 620px) { .hud__nav { display: none } }
+
+/* ---------- 通用 ---------- */
+main { position: relative; z-index: 1; padding: clamp(18px, 4vw, 48px); max-width: 1160px; margin: 0 auto; }
+.nes-container.is-dark { border-image-slice: 3; border-image-width: 3; }
+.nes-container.is-dark::after { box-shadow: 0 -4px 0 0 var(--bg), 0 4px 0 0 var(--bg), -4px 0 0 0 var(--bg), 4px 0 0 0 var(--bg); }
+
+/* ---------- HERO ---------- */
+.hero {
+  display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 4vw, 52px);
+  align-items: center; padding: clamp(18px, 4vw, 40px) 0 clamp(28px, 5vw, 56px);
+}
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; text-align: center; justify-items: center } }
+
+.hero__avatar { position: relative; }
+.frame {
+  width: clamp(140px, 22vw, 196px); aspect-ratio: 1;
+  padding: 6px; background: var(--panel);
+  border: var(--px) solid #000;
+  box-shadow: 8px 8px 0 0 rgba(0,0,0,.55);
+  animation: bob 2.4s steps(2) infinite alternate;
+}
+@keyframes bob { from { transform: translateY(0) } to { transform: translateY(-6px) } }
+.frame img {
+  width: 100%; height: 100%; display: block;
+  image-rendering: pixelated;
+  filter: saturate(1.15) contrast(1.05);
+}
+.frame__tag {
+  position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%);
+  font-family: "Press Start 2P", monospace; font-size: 8px;
+  background: var(--gold); color: #1a1c2c; padding: 5px 8px;
+  border: 3px solid #000; white-space: nowrap;
+}
+
+.eyebrow {
+  font-family: "Press Start 2P", monospace; font-size: 9px;
+  color: var(--green); margin: 0 0 14px; letter-spacing: 1px;
+}
+.hero h1 {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(26px, 6vw, 52px); line-height: 1.25;
+  margin: 0 0 14px;
+  text-shadow: var(--px) var(--px) 0 #000, calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--purple);
+}
+.accent { color: var(--gold); }
+.subtitle { color: var(--muted); font-size: 20px; margin: 0 0 18px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+@media (max-width: 760px) { .chips { justify-content: center } }
+.chip {
+  font-size: 15px; padding: 3px 10px; border: 3px solid #000;
+  background: var(--panel); color: var(--ink);
+}
+.chip--gold { background: #4b3a17; color: var(--gold); }
+.chip--green { background: #16351f; color: var(--green); }
+.chip--blue { background: #14293d; color: var(--blue); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 760px) { .actions { justify-content: center } }
+.nes-btn { font-family: "Press Start 2P", monospace; font-size: 9px; line-height: 1.6; }
+
+/* ---------- STATS ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: clamp(28px, 6vw, 60px); }
+@media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr) } }
+.stat { text-align: center; padding: 16px 8px !important; }
+.stat__num {
+  display: block; font-family: "Press Start 2P", monospace;
+  font-size: clamp(16px, 3vw, 24px); color: var(--gold);
+  text-shadow: 3px 3px 0 #000;
+}
+.stat__label { font-size: 15px; color: var(--muted); letter-spacing: 2px; }
+
+/* ---------- BLOCK ---------- */
+.block { margin-bottom: clamp(34px, 6vw, 72px); }
+.block__title {
+  font-family: "Press Start 2P", monospace; font-size: clamp(12px, 2.4vw, 17px);
+  letter-spacing: 1px; margin: 0 0 20px; color: var(--ink);
+  display: flex; align-items: center; gap: 12px;
+}
+.block__title::after {
+  content: ""; flex: 1; height: var(--px); background: var(--purple);
+  box-shadow: 0 4px 0 rgba(0,0,0,.6);
+}
+.pix { color: var(--gold); font-size: 1.3em; }
+
+/* ---------- TERMINAL ---------- */
+.terminal { padding: 0 !important; background: #0d0f18 !important; overflow: hidden; }
+.terminal__bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; background: var(--panel); border-bottom: 3px solid #000;
+}
+.dot { width: 12px; height: 12px; display: inline-block; border: 2px solid #000; }
+.dot--r { background: var(--red) } .dot--y { background: var(--gold) } .dot--g { background: var(--green) }
+.terminal__name { font-size: 15px; color: var(--muted); margin-left: 6px; }
+.terminal__body { margin: 0; padding: 18px clamp(14px, 3vw, 26px); overflow-x: auto; }
+.terminal__body code { font-family: "VT323", ui-monospace, monospace; font-size: 19px; line-height: 1.75; }
+.t-prompt { color: var(--green) } .t-cmd { color: var(--gold) } .t-out { color: #cfd6ee }
+.cursor {
+  display: inline-block; width: 10px; height: 18px; background: var(--gold);
+  vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- SKILL ---------- */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr } }
+.skill .title { font-family: "Press Start 2P", monospace; font-size: 9px !important; }
+.bar { margin-bottom: 14px; }
+.bar span { display: block; font-size: 16px; color: var(--muted); margin-bottom: 4px; }
+.nes-progress { height: 18px; }
+.taglist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.taglist li {
+  font-size: 15px; padding: 2px 10px; background: #14293d; color: var(--blue);
+  border: 3px solid #000;
+}
+
+/* ---------- CARDS ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.card {
+  display: block; text-decoration: none; color: var(--ink);
+  padding: 18px !important; position: relative;
+  transition: transform .1s steps(1), box-shadow .1s steps(1), border-color .1s steps(1);
+  border-color: #000 !important;
+}
+.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 0 var(--gold);
+  background: #2e3556 !important;
+}
+.card__tag {
+  font-family: "Press Start 2P", monospace; font-size: 8px; color: var(--green);
+  display: inline-block; margin-bottom: 12px;
+}
+.card h3 { font-family: "Press Start 2P", monospace; font-size: 11px; margin: 0 0 10px; line-height: 1.7; color: var(--gold); }
+.card p { font-size: 17px; color: var(--muted); margin: 0 0 14px; }
+.card__go { font-family: "Press Start 2P", monospace; font-size: 8px; color: var(--blue); }
+
+/* ---------- LINK ---------- */
+.linkbox { text-align: center; padding: clamp(22px, 4vw, 40px) !important; }
+.linkbox__text { font-size: 19px; color: var(--muted); margin: 0 0 22px; }
+
+/* ---------- FOOT ---------- */
+.foot {
+  position: relative; z-index: 1;
+  text-align: center; font-size: 15px; color: var(--muted);
+  padding: 26px 16px 40px; border-top: var(--px) solid #000;
+  box-shadow: 0 -4px 0 var(--purple);
+}
+.key { color: var(--gold); border: 2px solid var(--gold); padding: 0 6px; }
+
+/* ---------- 滚动出现 ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .35s steps(4), transform .35s steps(4); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .frame, .stars, .blink, .cursor { animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

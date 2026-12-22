@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-label="LONGCODERX pixel banner">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="none"/>
+      <path d="M20 0H0v20" fill="none" stroke="#262b44" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1c2c"/>
+      <stop offset="100%" stop-color="#0d0f18"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="240" fill="url(#sky)"/>
+  <rect width="1000" height="240" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- 星星 -->
+  <g fill="#ffcd75">
+    <rect x="60" y="34" width="6" height="6"/><rect x="150" y="86" width="4" height="4"/>
+    <rect x="900" y="46" width="6" height="6"/><rect x="820" y="120" width="4" height="4"/>
+    <rect x="420" y="30" width="4" height="4"/>
+  </g>
+  <g fill="#41a6f6">
+    <rect x="240" y="52" width="4" height="4"/><rect x="960" y="96" width="4" height="4"/>
+    <rect x="700" y="40" width="6" height="6"/><rect x="120" y="150" width="4" height="4"/>
+  </g>
+  <g fill="#38b764">
+    <rect x="540" y="46" width="4" height="4"/><rect x="780" y="170" width="4" height="4"/>
+    <rect x="320" y="180" width="4" height="4"/>
+  </g>
+
+  <!-- 地面 -->
+  <rect x="0" y="196" width="1000" height="44" fill="#262b44"/>
+  <rect x="0" y="196" width="1000" height="5" fill="#38b764"/>
+  <g fill="#1a1c2c" opacity="0.85">
+    <rect x="0" y="214" width="30" height="6"/><rect x="70" y="214" width="30" height="6"/>
+    <rect x="140" y="214" width="30" height="6"/><rect x="210" y="214" width="30" height="6"/>
+    <rect x="280" y="214" width="30" height="6"/><rect x="350" y="214" width="30" height="6"/>
+    <rect x="420" y="214" width="30" height="6"/><rect x="490" y="214" width="30" height="6"/>
+    <rect x="560" y="214" width="30" height="6"/><rect x="630" y="214" width="30" height="6"/>
+    <rect x="700" y="214" width="30" height="6"/><rect x="770" y="214" width="30" height="6"/>
+    <rect x="840" y="214" width="30" height="6"/><rect x="910" y="214" width="30" height="6"/>
+  </g>
+
+  <!-- 装饰像素方块 -->
+  <g>
+    <rect x="72" y="96" width="12" height="12" fill="#ffcd75"/>
+    <rect x="88" y="112" width="12" height="12" fill="#38b764"/>
+    <rect x="72" y="128" width="12" height="12" fill="#41a6f6"/>
+    <rect x="88" y="144" width="12" height="12" fill="#b13e53"/>
+  </g>
+  <g>
+    <rect x="900" y="120" width="12" height="12" fill="#b13e53"/>
+    <rect x="916" y="136" width="12" height="12" fill="#ffcd75"/>
+    <rect x="900" y="152" width="12" height="12" fill="#38b764"/>
+  </g>
+
+  <!-- 主标题 -->
+  <text x="500" y="118" text-anchor="middle"
+        font-family="'Press Start 2P','Courier New',monospace"
+        font-size="34" font-weight="bold" letter-spacing="5"
+        fill="#0d0f18">LONGCODERX</text>
+  <text x="500" y="110" text-anchor="middle"
+        font-family="'Press Start 2P','Courier New',monospace"
+        font-size="34" font-weight="bold" letter-spacing="5"
+        fill="#ffcd75">LONGCODERX</text>
+
+  <!-- 副标题 -->
+  <text x="500" y="152" text-anchor="middle"
+        font-family="'Courier New',monospace"
+        font-size="19" letter-spacing="3" fill="#8b93b0">AGENT TOOLING · PROMPTS · BRIDGES.</text>
+
+  <!-- 血条 -->
+  <text x="500" y="184" text-anchor="middle"
+        font-family="'Courier New',monospace" font-size="16" letter-spacing="2" fill="#38b764">
+    HP ██████████████████████ 99/99   ★ 4 REPOS   ★ SINCE 2025</text>
+</svg>

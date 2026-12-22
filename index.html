@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LONGCODERX · 像素档案</title>
+<meta name="description" content="LongCoderX 的像素风个人主页 — agent 工具链、prompt 工程、飞书与微信消息桥。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231a1c2c'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23ffcd75'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%2338b764'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%2341a6f6'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23b13e53'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nes.css@2.3.0/css/nes.min.css" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div>
+
+<header class="hud">
+  <span class="hud__brand">LONGCODERX<span class="blink">_</span></span>
+  <nav class="hud__nav">
+    <a href="#about">ABOUT</a>
+    <a href="#skill">SKILL</a>
+    <a href="#work">WORK</a>
+    <a href="#link">LINK</a>
+  </nav>
+  <div class="hearts" title="HP">
+    <i class="nes-icon is-small heart"></i>
+    <i class="nes-icon is-small heart"></i>
+    <i class="nes-icon is-small heart"></i>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero reveal">
+    <div class="hero__avatar">
+      <div class="frame">
+        <img src="https://avatars.githubusercontent.com/u/198416037?v=4" alt="avatar" />
+      </div>
+      <span class="frame__tag">LV.99 AGENT</span>
+    </div>
+
+    <div class="hero__text">
+      <p class="eyebrow">// PLAYER 1 READY</p>
+      <h1>LONG<span class="accent">.</span>CODERX</h1>
+      <p class="subtitle">工具要能装、能卸、能回滚。</p>
+      <div class="chips">
+        <span class="chip chip--gold">ChengDu</span>
+        <span class="chip chip--green">4 repos</span>
+        <span class="chip chip--blue">since 2025</span>
+      </div>
+      <div class="actions">
+        <a class="nes-btn is-warning" href="https://github.com/LongCoderX" target="_blank" rel="noopener">GITHUB</a>
+        <a class="nes-btn" href="#work">SEE WORK</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats reveal">
+    <div class="stat nes-container is-dark">
+      <span class="stat__num" data-count="4">0</span>
+      <span class="stat__label">REPOS</span>
+    </div>
+    <div class="stat nes-container is-dark">
+      <span class="stat__num" data-count="2">0</span>
+      <span class="stat__label">YEARS</span>
+    </div>
+    <div class="stat nes-container is-dark">
+      <span class="stat__num" data-count="4">0</span>
+      <span class="stat__label">LANGS</span>
+    </div>
+    <div class="stat nes-container is-dark">
+      <span class="stat__num" data-count="99">0</span>
+      <span class="stat__label">CAFFEINE</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="block reveal">
+    <h2 class="block__title"><span class="pix">▚</span> ABOUT.EXE</h2>
+    <div class="terminal nes-container is-rounded">
+      <div class="terminal__bar">
+        <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+        <span class="terminal__name">~/longcoderx — zsh</span>
+      </div>
+      <pre class="terminal__body"><code><span class="t-prompt">➜</span> <span class="t-cmd">whoami</span>
+<span class="t-out">LongCoderX — 给 agent 造工具的人。</span>
+<span class="t-prompt">➜</span> <span class="t-cmd">cat interest.txt</span>
+<span class="t-out">Pi 扩展 · prompt overlay · 知识图谱可视化
+飞书全双工机器人 · 微信 ClawBot 桥接 · TypeScript</span>
+<span class="t-prompt">➜</span> <span class="t-cmd">echo $MOTTO</span>
+<span class="t-out">"工具要能装、能卸、能回滚。"</span>
+<span class="t-prompt">➜</span> <span class="t-cmd">_</span><span class="cursor"></span></code></pre>
+    </div>
+  </section>
+
+  <!-- SKILL -->
+  <section id="skill" class="block reveal">
+    <h2 class="block__title"><span class="pix">▚</span> SKILL.TREE</h2>
+    <div class="grid-2">
+      <div class="nes-container is-dark with-title skill">
+        <p class="title">LANGUAGES</p>
+        <div class="bar"><span>TypeScript</span><progress class="nes-progress is-success" value="88" max="100"></progress></div>
+        <div class="bar"><span>Prompt Eng.</span><progress class="nes-progress is-primary" value="85" max="100"></progress></div>
+        <div class="bar"><span>Bot / Bridge</span><progress class="nes-progress is-warning" value="78" max="100"></progress></div>
+        <div class="bar"><span>Node / CLI</span><progress class="nes-progress is-error" value="72" max="100"></progress></div>
+      </div>
+      <div class="nes-container is-dark with-title skill">
+        <p class="title">FIELDS</p>
+        <ul class="taglist">
+          <li>Agent Tooling</li><li>Prompt Overlay</li><li>Knowledge Graph</li>
+          <li>Feishu Bot</li><li>WeChat Bridge</li><li>CLI</li>
+          <li>Pi Extension</li><li>Skill Package</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="block reveal">
+    <h2 class="block__title"><span class="pix">▚</span> SELECT YOUR QUEST</h2>
+    <div class="cards">
+      <a class="card nes-container is-dark" href="https://github.com/LongCoderX/pi-learn-trail" target="_blank" rel="noopener">
+        <span class="card__tag">TypeScript</span>
+        <h3>pi-learn-trail</h3>
+        <p>按需抽取对话概念、主线支线网络图、跨项目知识合并。</p>
+        <span class="card__go">▶ OPEN</span>
+      </a>
+      <a class="card nes-container is-dark" href="https://github.com/LongCoderX/pi-prompt-overlay" target="_blank" rel="noopener">
+        <span class="card__tag">TypeScript</span>
+        <h3>pi-prompt-overlay</h3>
+        <p>给 pi 的可插拔 system prompt 覆层，三级作用域、按模型生效。</p>
+        <span class="card__go">▶ OPEN</span>
+      </a>
+      <a class="card nes-container is-dark" href="https://github.com/LongCoderX/feishu-duplex-skill" target="_blank" rel="noopener">
+        <span class="card__tag">Skill</span>
+        <h3>feishu-duplex-skill</h3>
+        <p>飞书全双工机器人搭建 Skill：长连接、白名单、消息队列。</p>
+        <span class="card__go">▶ OPEN</span>
+      </a>
+      <a class="card nes-container is-dark" href="https://github.com/LongCoderX/wechat-clawbot-bridge-skill" target="_blank" rel="noopener">
+        <span class="card__tag">Skill</span>
+        <h3>wechat-clawbot-bridge</h3>
+        <p>把 Muse 接进普通微信的最小桥，走官方 ClawBot 通道。</p>
+        <span class="card__go">▶ OPEN</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- LINK -->
+  <section id="link" class="block reveal">
+    <h2 class="block__title"><span class="pix">▚</span> CONTINUE?</h2>
+    <div class="linkbox nes-container is-dark is-rounded">
+      <p class="linkbox__text">选择你的传送门 —— 更多作品都在 GitHub 上。</p>
+      <div class="actions">
+        <a class="nes-btn is-success" href="https://github.com/LongCoderX" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a class="nes-btn is-primary" href="https://github.com/LongCoderX?tab=repositories" target="_blank" rel="noopener">ALL REPOS ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><span class="pix">▚</span> © <span id="year">2026</span> LONGCODERX · BUILT WITH NES.CSS · PRESS <span class="key">START</span></p>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
